@@ -1,5 +1,5 @@
 // AI Documentation Generator - Browser-native AI Processing
-class DocumentationGenerator {
+export class DocumentationGenerator {
     constructor() {
         this.isModelLoaded = false;
         this.generator = null;
@@ -450,10 +450,12 @@ style.textContent = `
 `;
 document.head.appendChild(style);
 
-// Initialize the application
-document.addEventListener('DOMContentLoaded', () => {
-    new DocumentationGenerator();
-});
+// Initialize the application (only in browser, not in tests)
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', () => {
+        new DocumentationGenerator();
+    });
+}
 
 // Service Worker for offline support (optional)
 if ('serviceWorker' in navigator) {
